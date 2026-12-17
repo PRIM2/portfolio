@@ -57,7 +57,7 @@ export async function checkTimeline(page) {
 }
 
 export async function checkContent(page, root) {
-  const cv = await readFile('public/CV-2026.pdf')
+  const cv = await readFile('public/CV-2026-v2.pdf')
   for (const lang of ['', 'en/']) {
     await page.goto(root + lang)
     const other = root + (lang ? '' : 'en/')
@@ -66,6 +66,10 @@ export async function checkContent(page, root) {
       await page.locator('.lang').getAttribute('href'),
       new URL(other).pathname
     )
+    const sections = await page.locator('main section[id]').evaluateAll(nodes => nodes.map(node => node.id))
+    assert.deepEqual(sections, ['timeline', 'projects', 'tools', 'about'])
+    assert.equal(await page.locator('#tools dt').last().innerText(), lang ? 'Languages' : 'Idiomas')
+    assert.equal(await page.locator('nav a[href$="#tools"]').count(), 1)
     const links = page.locator('a[download]')
     assert.equal(await links.count(), 2)
     for (const link of await links.all()) {
@@ -73,7 +77,7 @@ export async function checkContent(page, root) {
         page.waitForEvent('download'),
         link.click(),
       ])
-      assert.equal(file.suggestedFilename(), 'CV-2026.pdf')
+      assert.equal(file.suggestedFilename(), 'CV-2026-v2.pdf')
       assert.deepEqual(await readFile(await file.path()), cv)
     }
     const projects = await page

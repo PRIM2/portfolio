@@ -27,7 +27,7 @@ h3{font-size:36px;margin-bottom:12px}
 .project{padding:32px 0;gap:22px}
 .project p{max-width:58ch;color:var(--muted)}
 #projects h2{margin-bottom:36px}
-#about{display:grid;grid-template-columns:1fr 1.5fr}
+#tools,#about{display:grid;column-gap:20px;grid-template-columns:1fr 1.5fr}
 .about,article{max-width:65ch;font-size:19px}
 .about p,article p{margin-bottom:22px}
 article{margin:80px auto}
@@ -39,12 +39,12 @@ article h2{font-size:38px;margin:50px 0 22px}
 .hero>div,figure{width:min(100%,580px);margin:auto}
 .intro{max-width:100%}
 footer,.sectionhead,.project{flex-wrap:wrap;gap:24px}
-#about{display:block}
-#about h2{margin-bottom:22px}
+#tools,#about{display:block}
+#tools h2,#about h2{margin-bottom:22px}
 }
 @media(max-width:650px){
 header{height:auto;flex-wrap:wrap;padding:20px 0 14px}
-nav{order:3;width:100%;justify-content:space-between;gap:0;margin-top:18px;font-size:14px}
+nav{order:3;width:100%;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:18px;font-size:14px}
 .hero{padding:48px 0}
 h1{font-size:14vw}
 .intro{margin:16px 0 24px}
@@ -76,7 +76,7 @@ summary:after{content:'+';justify-self:end;font-size:20px;color:var(--accent)}
 .track:before{content:'';position:absolute;inset-block:0;left:calc((var(--selected) - var(--first))*100% / var(--count));width:calc(100% / var(--count));background:#dce7dc}
 .track span{position:absolute;height:14px;top:calc(50% - 7px);border-radius:3px;background:var(--color);left:calc(max(0,var(--from) - var(--first))*100% / var(--count) + 1px);right:calc((var(--last) - var(--to))*100% / var(--count) + 1px)}
 .detail{margin:16px 0 24px var(--label);max-width:60ch}
-.detail h3,.about h3{font-size:29px;letter-spacing:-.03em}
+.detail h3{font-size:29px;letter-spacing:-.03em}
 .detail p,.links{margin:12px 0}
 #range{margin-top:24px;color:var(--accent)}
 .links a,.project h3 a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:4px}
@@ -104,15 +104,14 @@ summary strong{font-size:14px;overflow-wrap:anywhere}
 }
 .axis button:disabled{cursor:default}
 .track span[data-continued]{clip-path:polygon(0 50%,7px 0,100% 0,100% 100%,7px 100%)}
-.about h3{margin-top:32px}
 .project h3,article h1,article h2{overflow-wrap:anywhere}
 .num{color:var(--accent);font-variant-numeric:lining-nums}
 .controls select,.controls button{height:44px;background-color:transparent;border:1px solid #81958e;color:var(--ink);font:inherit}
 .controls select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23172928' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 10px center;background-size:16px;background-repeat:no-repeat}
 .controls :is(button,select):hover{background-color:#e8ede6}
 .axis button{min-height:36px}
-.about dl>div{display:grid;grid-template-columns:35% 1fr;gap:14px;border-top:1px solid var(--rule);padding:16px 0;font-size:17px}
-.about dt{font-weight:600}
+#tools dl>div{display:grid;grid-template-columns:35% 1fr;gap:14px;border-top:1px solid var(--rule);padding:16px 0;font-size:17px}
+#tools dt{font-weight:600}
 .plot{margin:36px 0;padding:24px 0;border-block:1px solid var(--rule);color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
 .plot figcaption{font-weight:650;margin-bottom:16px}
 .plot div{display:grid;grid-template-columns:6em 1fr 4.5em;gap:10px;align-items:center;margin:10px 0}
@@ -121,7 +120,11 @@ summary strong{font-size:14px;overflow-wrap:anywhere}
 @media(max-width:760px){
 #timeline{--label:42%}
 summary strong{font-size:13px;font-weight:500}
-.about dl>div{grid-template-columns:1fr;gap:4px}
+#tools dl>div{grid-template-columns:1fr;gap:4px}
 .axis button{font-size:11px}
 .plot{font-size:14px}
+}
+
+@media(max-width:480px){
+  nav{justify-content:center;column-gap:20px}
 }

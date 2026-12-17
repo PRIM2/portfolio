@@ -130,8 +130,8 @@ export const activities: Activity[] = [
       en: 'I taught children basic robotics, electronics and Python through hands-on exercises and small Arduino projects. I also tutored students in the earlier years of my degree programme in mathematics, focusing on how to solve differential equations.',
     },
     shortTitle: {
-      es: 'Clases de programación y matemáticas',
-      en: 'Programming and maths teaching',
+      es: 'Docencia en programación y matemáticas',
+      en: 'Teaching programming and mathematics',
     },
   },
   {

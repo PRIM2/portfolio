@@ -20,7 +20,7 @@ Ejecutar `npx playwright install chromium` al preparar el entorno. Usar `npm run
 
 El archivo `tests/reference.json` contiene las huellas SHA-256 de 22 capturas y 8 documentos con textos y enlaces. Las pruebas generan los archivos en memoria y comparan sus huellas. Solo se guardan en disco los resultados que difieren de la referencia. Usar el mismo entorno gráfico, Chromium y fuentes para evitar diferencias de renderizado. Las diferencias se guardan en `checks/screens/actual/`. Revisar los archivos que indique el fallo. Solo si los cambios son intencionados, actualizar las referencias con `npm run test:reference` y revisar las diferencias antes de incorporarlas al repositorio.
 
-El archivo público `public/CV-2026.pdf` es el CV original e incluye el teléfono. Para actualizarlo, sustituir el PDF en esa ruta y volver a compilar.
+El archivo público `public/CV-2026-v2.pdf` es el CV original e incluye el teléfono. Para actualizarlo, sustituir el PDF en esa ruta y volver a compilar.
 
 ## GitHub Pages
 

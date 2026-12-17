@@ -50,6 +50,13 @@ const skills: { name: Translation; description: Translation }[] = [
       "es": "Git, Linux, HTML, CSS, JavaScript.",
       "en": "Git, Linux, HTML, CSS, JavaScript."
     }
+  },
+  {
+    name: { es: 'Idiomas', en: 'Languages' },
+    description: {
+      es: 'Español y catalán nativos. Inglés fluido. Actualmente preparo el C1 Advanced de Cambridge.',
+      en: 'Native Spanish and Catalan. Fluent English. I am currently preparing for Cambridge C1 Advanced.'
+    }
   }
 ]
 ---
@@ -83,13 +90,28 @@ const skills: { name: Translation; description: Translation }[] = [
     )
   })}
 </section>
-<section id="about"><h2><span class="num">3.</span> {t('Sobre mí','About me')}</h2>
-<div class="about">
-<p>{t('En Alicante, buena parte de mis tardes transcurrían entre los ensayos de la banda y las clases de saxofón. Seguí tocando con mis compañeros de la banda hasta que me fui a estudiar a A Coruña. Allí probé otra forma de seguir el ritmo y empecé a bailar ballet.','Growing up in Alicante, I spent many afternoons at band rehearsals and saxophone lessons. I kept playing with the band until I left for university in A Coruña. There I found a different way to follow the music and took up ballet.')}</p>
-<p>{t('Entre 2023 y 2026 también di clases. Un día tocaba descubrir por qué falla un circuito de Arduino y otro, explicar una ecuación diferencial. Lo que más me interesaba de enseñar era encontrar un ejemplo que haga que una idea difícil se entienda.','I also taught from 2023 to 2026. One day it was figuring out why an Arduino circuit isn’t working, another it’s explaining a differential equation. What I enjoyed about teaching was finding the example that makes a difficult idea click.')}</p>
-<p>{t('Hablo español y catalán como lenguas maternas e inglés con fluidez.','I’m a native speaker of Spanish and Catalan and speak fluent English.')}</p>
-<h3>{t('Métodos y herramientas','Methods and tools')}</h3>
-<dl>{skills.map(row=><div><dt>{row.name[language]}</dt><dd>{row.description[language]}</dd></div>)}</dl>
-</div>
+<section id="tools">
+  <h2><span class="num">3.</span> {t('Herramientas','Tools')}</h2>
+  <dl>
+    {skills.map(({ name, description }) => (
+      <div>
+        <dt>{name[language]}</dt>
+        <dd>{description[language]}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<section id="about">
+  <h2><span class="num">4.</span> {t('Sobre mí','About me')}</h2>
+  <div class="about">
+    <p>{t(
+      'Cuando empecé a estudiar ballet en A Coruña, llevaba años tocando el saxofón. Estaba acostumbrado a ensayar, pero hacía tiempo que no empezaba una disciplina desde cero. Lo que más me sorprendió fue la exigencia de mis compañeros consigo mismos. Compartir con ellos unas quince horas de clase a la semana cambió mi manera de afrontar lo que me cuesta.',
+      'When I took up ballet in A Coruña, I had been playing the saxophone for years. I was used to rehearsing, but it had been a long time since I had started a discipline from scratch. What struck me most was how much my classmates expected of themselves. Spending around fifteen hours a week training alongside them changed how I approach things I find difficult.'
+    )}</p>
+    <p>{t(
+      'También disfruto enseñando. Al dar clases de programación a niños y de matemáticas a otros universitarios, aprendí a prestar atención al momento en que alguien deja de seguir una explicación. A menudo, entender qué estaba pensando la otra persona me ayudaba a encontrar un ejemplo mejor y a revisar mi propia forma de razonar.',
+      'I also enjoy teaching. When I taught programming to children and mathematics to fellow university students, I learnt to notice the point at which someone lost the thread of an explanation. Understanding how they were thinking often helped me find a better example and reconsider my own reasoning.'
+    )}</p>
+  </div>
 </section>
 </Layout>
