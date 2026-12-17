@@ -24,11 +24,8 @@ El archivo público `public/CV-2026.pdf` es el CV original e incluye el teléfon
 
 ## GitHub Pages
 
-Para una web de usuario en `https://prim2.github.io/` o un dominio propio en la raíz, usar `npm run build`. Para una web de proyecto en `https://prim2.github.io/portfolio/`, ejecutar desde la carpeta que contiene package.json:
+El flujo `.github/workflows/deploy.yml` compila y publica el portfolio al subir cambios a `main`. También se puede ejecutar manualmente desde GitHub Actions. En la configuración del repositorio, seleccionar **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
-```bash
-npm ci
-PAGES_BASE=/portfolio/ npm run build
-```
+La URL prevista es `https://prim2.github.io/portfolio/`. El paso de compilación establece `PAGES_BASE=/portfolio/`. Si cambia el nombre del repositorio, actualizar esta ruta.
 
-Sustituir `portfolio` por el nombre exacto del repositorio. Publicar el contenido de `dist/` como artefacto de Pages. La variable solo afecta al comando que la recibe. Si se usa GitHub Actions, establecer PAGES_BASE en el paso de compilación. Este proyecto no activa un despliegue automático.
+Para reproducir la compilación localmente desde la raíz del repositorio, ejecutar `npm ci` y después `PAGES_BASE=/portfolio/ npm run build`.
