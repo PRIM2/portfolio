@@ -1,0 +1,147 @@
+---
+import { events } from '../data'
+import { categories, period, type Language } from '../portfolio/model'
+import { calendar, yearsIn, endYear } from '../portfolio/calendar.mjs'
+import { home } from '../paths'
+
+interface Props { language: Language }
+const { language } = Astro.props
+const years = yearsIn(calendar)
+const t = (es: string, en: string) => language === 'es' ? es : en
+const filters = Object.values(categories)
+const timelineStyle = {
+  '--first': calendar.first,
+  '--last': calendar.last,
+  '--count': years.length,
+}
+---
+<section id="timeline" style={timelineStyle}>
+  <div class="sectionhead">
+    <h2><span class="num">1.</span> {t('Trayectoria','Timeline')}</h2>
+    <div class="controls" hidden>
+      <select id="year" aria-label={t('Filtrar por año','Filter by year')}>
+        <option value="">{t('Todos los años','All years')}</option>
+        {years.slice().reverse().map(year => <option>{year}</option>)}
+      </select>
+      <button id="order" aria-pressed="false">{t('Más recientes','Newest first')} ↓</button>
+    </div>
+  </div>
+  <div class="filters" hidden>
+    <button data-cat="-1" aria-pressed="true">{t('Todo','All')}</button>
+    {filters.map(category => (
+      <button data-cat={category.code} style={{'--key': category.color}} aria-pressed="false">{category.label[language]}</button>
+    ))}
+  </div>
+  <div class="axis">
+    <div>{years.map(year => <button type="button" disabled data-year={year} aria-pressed="false">{year}</button>)}</div>
+  </div>
+  <div id="rows">
+    {events.map(activity => {
+      const tags = activity.categories.map(key => categories[key])
+      const end = endYear(activity.end)
+      const barStyle = {
+        '--from': activity.start,
+        '--to': end,
+        '--color': tags[0].color,
+      }
+      return (
+        <details id={activity.id} data-start={activity.start} data-end={end} data-cats={tags.map(tag => tag.code).join(',')}>
+          <summary>
+            <strong>{(activity.shortTitle ?? activity.title)[language]}<span class="sr-only">, {tags.map(tag => tag.label[language]).join(', ')}</span></strong>
+            <span class="track" aria-hidden="true"><span style={barStyle}></span></span>
+          </summary>
+          <div class="detail">
+            <h3>{activity.title[language]}</h3>
+            <time>{period(activity, language)}</time> · {activity.organization}
+            <p>{activity.summary[language]}</p>
+            {activity.projectLabel && <a href={home(language)+activity.id+'/'}>{activity.projectLabel[language]}</a>}
+          </div>
+        </details>
+      )
+    })}
+  </div>
+  <p id="empty" hidden>{t('No hay actividades de esta categoría en ese año.','No activities in this category for that year.')}</p>
+  <button hidden id="range" aria-expanded="false">{t('Ver desde','Show from')} {calendar.first}</button>
+</section>
+<script>
+  import { gsap } from 'gsap'
+  import { calendar } from '../portfolio/calendar.mjs'
+  import { categories } from '../portfolio/model'
+
+  const colors = new Map<string, string>(Object.values(categories).map(tag => [tag.code, tag.color]))
+  const chart = document.querySelector<HTMLElement>('#timeline')!
+  const year = chart.querySelector<HTMLSelectElement>('#year')!
+  const order = chart.querySelector<HTMLButtonElement>('#order')!
+  const buttons = chart.querySelectorAll<HTMLButtonElement>('[data-cat]')
+  const rows = chart.querySelector('#rows')!
+  const items = [...rows.querySelectorAll('details')]
+  const empty = chart.querySelector<HTMLElement>('#empty')!
+  const range = chart.querySelector<HTMLButtonElement>('#range')!
+  const axis = chart.querySelectorAll<HTMLButtonElement>('[data-year]')
+  const english = document.documentElement.lang === 'en'
+  chart.querySelectorAll<HTMLElement>('.controls,.filters').forEach(el => el.hidden = false)
+  range.hidden = false
+
+  function update(animate = false) {
+    const params = new URLSearchParams(location.search)
+    const category = params.get('category') || '-1'
+    const ascending = params.has('asc')
+    year.value = params.get('year') || ''
+    const selected = Number(year.value)
+    const full = params.has('full') || (selected > 0 && selected < calendar.recent)
+    const first = full ? calendar.first : calendar.recent
+
+    chart.style.setProperty('--first', String(first))
+    chart.style.setProperty('--count', String(calendar.last - first + 1))
+    chart.style.setProperty('--selected', String(selected))
+    range.textContent = (english ? 'Show from ' : 'Ver desde ') + (full ? calendar.recent : calendar.first)
+    range.setAttribute('aria-expanded', String(full))
+    order.textContent = ascending ? (english ? 'Oldest first ↑' : 'Más antiguas ↑') : (english ? 'Newest first ↓' : 'Más recientes ↓')
+    order.setAttribute('aria-pressed', String(ascending))
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === category)))
+    axis.forEach(button => {
+      const value = Number(button.dataset.year)
+      button.disabled = false
+      button.hidden = value < first
+      button.setAttribute('aria-pressed', String(value === selected))
+    })
+
+    const sorted = ascending ? [...items].reverse() : items
+    sorted.forEach(item => {
+      const start = Number(item.dataset.start)
+      const end = Number(item.dataset.end)
+      const tags = item.dataset.cats!.split(',')
+      const outsideYear = selected > 0 && (selected < start || selected > end)
+      item.hidden = end < first || outsideYear || (category !== '-1' && !tags.includes(category))
+      const bar = item.querySelector<HTMLElement>('.track span')!
+      const [primary, secondary] = tags.map(tag => colors.get(tag)!)
+      const combined = secondary ? 'linear-gradient(to bottom,' + primary + ' 50%,' + secondary + ' 50%)' : primary
+      bar.style.setProperty('--color', colors.get(category) ?? combined)
+      bar.toggleAttribute('data-continued', start < first)
+      rows.append(item)
+    })
+    empty.hidden = items.some(item => !item.hidden)
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo('#rows details:not([hidden])', {y:4, opacity:.7}, {opacity:1, y:0, duration:.2, overwrite:true})
+    }
+  }
+
+  function change(key: string, value: string) {
+    const url = new URL(location.href)
+    if (value) url.searchParams.set(key, value)
+    else url.searchParams.delete(key)
+    if (key === 'full') url.searchParams.delete('year')
+    url.hash = 'timeline'
+    history.pushState({}, '', url)
+    if (key === 'full') chart.scrollIntoView()
+    update(true)
+  }
+
+  range.onclick = () => change('full', range.getAttribute('aria-expanded') === 'true' ? '' : '1')
+  axis.forEach(button => button.onclick = () => change('year', year.value === button.dataset.year ? '' : button.dataset.year!))
+  buttons.forEach(button => button.onclick = () => change('category', button.dataset.cat === '-1' ? '' : button.dataset.cat!))
+  year.onchange = () => change('year', year.value)
+  order.onclick = () => change('asc', order.getAttribute('aria-pressed') === 'true' ? '' : '1')
+  window.onpopstate = () => update()
+  update()
+</script>

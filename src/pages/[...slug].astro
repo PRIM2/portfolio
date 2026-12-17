@@ -1,0 +1,84 @@
+---
+import { home, root } from '../paths'
+import Layout from '../components/Layout.astro'
+import Wave from '../components/Wave.astro'
+import { featured } from '../data'
+import { languages, period, type Language } from '../portfolio/model'
+
+export function getStaticPaths() {
+  return languages.flatMap(language => featured.map(({ activity, project }) => ({
+    params: { slug: (language === 'en' ? 'en/' : '') + activity.id },
+    props: { activity, project, language },
+  })))
+}
+
+type Props = (typeof featured)[number] & { language: Language }
+const { activity, project, language } = Astro.props
+const english = language === 'en'
+const seconds = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+function formatTime(ms: number) {
+  return ms < 1000 ? ms + ' ms' : seconds.format(ms / 1000) + ' s'
+}
+---
+<Layout language={language} title={activity.title[language]} description={activity.summary[language]}>
+  <article>
+    <a href={home(language)+'#projects'}>← {english ? 'Projects' : 'Proyectos'}</a>
+    <p class="meta">{period(activity, language)} · {activity.organization}</p>
+    <h1>{activity.title[language]}</h1>
+    <p>{activity.summary[language]}</p>
+    {project.demo && <a href={project.demo.url}>{project.demo.label[language]}</a>}
+    {project.blocks.map(block => {
+      switch (block.kind) {
+        case 'heading':
+          return <h2>{block.text[language]}</h2>
+        case 'paragraph':
+          return <p>{block.text[language]}</p>
+        case 'wave':
+          return <Wave language={language}/>
+        case 'image':
+          return (
+            <figure class="original">
+              <a href={root + block.file}>
+                <img src={root + block.file} width={block.width} height={block.height}
+                  loading={block.lazy ? 'lazy' : undefined} alt={block.caption[language]}/>
+              </a>
+              <figcaption>{block.caption[language]}</figcaption>
+            </figure>
+          )
+        case 'timings': {
+          const maximum = Math.max(...block.measurements.map(row => row.milliseconds))
+          return (
+            <figure class="plot">
+              <figcaption>{block.caption[language]}</figcaption>
+              {block.measurements.map(row => (
+                <div>
+                  <span>{row.label[language]}</span>
+                  <span class="measure" style={{width: 100 * row.milliseconds / maximum + '%'}}></span>
+                  <span>{formatTime(row.milliseconds)}</span>
+                </div>
+              ))}
+            </figure>
+          )
+        }
+      }
+    })}
+    {project.repository && <a href={project.repository}>{english ? 'Source code on GitHub' : 'Código en GitHub'}</a>}
+  </article>
+</Layout>
+
+<style>
+.original{margin:2em 0;color:var(--muted);font-size:16px}
+.original img{display:block;width:100%;height:auto;mix-blend-mode:multiply;cursor:zoom-in}
+.original figcaption{margin-top:12px}
+.original a{display:block;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:clamp(6px,1vw,14px);overflow:hidden}
+.original a:hover{border-color:var(--accent)}
+.original{max-width:735px;margin-inline:auto}
+.original:has(img[src$="perovskites.png"]){max-width:640px}
+.plot div{grid-template-columns:8em minmax(0,1fr) 4em}
+.measure{min-width:2px}
+@media(min-width:950px){
+.original:not(:has(img[src$="perovskites.png"])), .plot, article :global(.wave){
+width:calc(100% + 80px);max-width:760px;position:relative;left:50%;transform:translateX(-50%);margin-inline:0
+}
+}
+</style>

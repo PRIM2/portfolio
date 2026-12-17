@@ -1,0 +1,60 @@
+---
+import type { Language } from '../portfolio/model'
+interface Props { language: Language }
+const english = Astro.props.language === 'en'
+const n=64
+const initial=Array.from({length:n+1},(_,i)=>10+i*10+','+(120-92*Math.sin(i*Math.PI/32))).join(' ')
+---
+<figure class="wave">
+<figcaption>{english?'One-dimensional transport':'Transporte en una dimensión'} <i>u(x,t) = sin(x − 2t)</i></figcaption>
+<svg viewBox="0 0 660 265" role="img" aria-label={english?'A sine wave moves right. The numerical solution gradually loses amplitude.':'La onda se desplaza a la derecha. La solución numérica pierde amplitud progresivamente.'}>
+<path d="M10 28H650 M10 212H650 M170 15V228 M500 15V228" stroke="var(--rule)" stroke-dasharray="4 5"/>
+<path d="M10 120H650 M10 15V228 M330 15V228 M650 15V228" stroke="var(--rule)"/>
+<g fill="currentColor" font-size="21"><text x="6" y="254">0</text><text x="322" y="254">π</text><text x="623" y="254">2π</text></g>
+<polyline id="exact" points={initial} fill="none" stroke="var(--accent)" stroke-width="4"/>
+<polyline id="approx" points={initial} fill="none" stroke="#ad4926" stroke-dasharray="9 6" stroke-width="4"/>
+</svg>
+<div class="key"><span>{english?'Exact':'Exacta'}</span><span>{english?'Numerical':'Numérica'}</span>
+<button hidden type="button" data-play={english?'Play':'Reproducir'} data-stop={english?'Pause':'Pausar'}></button></div>
+<p>{english?'Illustrative calculation using 64 periodic cells. The exact wave keeps its shape. The first-order upwind scheme smooths its peaks with each step.':'Ejemplo calculado con 64 celdas periódicas. La onda exacta conserva su forma. El método numérico de primer orden suaviza los máximos y mínimos a cada paso.'}</p>
+</figure>
+<script>
+const button=document.querySelector<HTMLButtonElement>('.wave button')!
+if(button){
+const exact=document.querySelector('#exact')!
+const approx=document.querySelector('#approx')!
+const n=64, dx=2*Math.PI/n, courant=.8
+const start=Array.from({length:n},(_,i)=>Math.sin(i*dx))
+let u=start, step=0, timer:number|undefined
+function draw(){
+ if(step===160){step=0;u=start}
+ else {
+  u=u.map((v,i)=>v-courant*(v-u[(i+n-1)%n]))
+  step++
+ }
+ const points=(f:(i:number)=>number)=>Array.from({length:n+1},(_,i)=>10+10*i+','+(120-92*f(i))).join(' ')
+ exact.setAttribute('points',points(i=>Math.sin((i-step*courant)*dx)))
+ approx.setAttribute('points',points(i=>u[i%n]))
+}
+function play(active:boolean){
+ window.clearInterval(timer)
+ timer=active?window.setInterval(draw,75):undefined
+ button.textContent=(active?button.dataset.stop:button.dataset.play)!
+}
+button.hidden=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduced.matches
+button.onclick=()=>{paused=timer!==undefined;play(!paused)}
+reduced.onchange=()=>{paused=reduced.matches;play(!paused)}
+new IntersectionObserver(([entry])=>play(entry.isIntersecting&&!paused)).observe(button.closest('figure')!)
+}
+</script>
+<style>
+.wave{margin:2em 0;color:var(--ink);border-block:1px solid var(--rule);padding:20px 0;font-size:16px}
+figcaption,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+svg{margin:18px 0}
+.key span:before{content:'';display:inline-block;width:25px;border-top:3px solid var(--accent);margin:0 6px 4px 0}
+.key span+span:before{border-top:3px dashed #ad4926}
+button{border:1px solid var(--muted);padding:8px 12px;border-radius:4px}
+.wave p{margin:16px 0 0;color:var(--muted)}
+</style>

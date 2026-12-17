@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/newsreader/index.css'
+import '../styles/main.css'
+import type { Language } from '../portfolio/model'
+import { home, cv, root } from '../paths'
+
+interface Props {language: Language; title: string; description: string}
+const {language, title, description} = Astro.props
+const english = language === 'en'
+const alternate = english ? 'es' : 'en'
+const base = home(language)
+const other = home(alternate) + Astro.url.pathname.slice(base.length)
+const nav = [
+  {id:'timeline', es:'Trayectoria', en:'Timeline'},
+  {id:'projects', es:'Proyectos', en:'Projects'},
+  {id:'about', es:'Sobre mí', en:'About'},
+  {id:'contact', es:'Contacto', en:'Contact'},
+]
+---
+<!doctype html>
+<html lang={language}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title} — Ferran Garcia Berenguer</title>
+<meta name="description" content={description}/>
+<link rel="icon" type="image/svg+xml" href={root + 'favicon.svg'}/>
+<link rel="alternate" hreflang={alternate} href={other}/>
+</head>
+<body>
+<header class="wrap flex items-center justify-between">
+<a class="mark" href={base} aria-label="Ferran Garcia Berenguer">FGB<span>.</span></a>
+<nav class="flex">{nav.map(a=><a href={base+'#'+a.id}>{a[language]}</a>)}</nav>
+<a class="lang" href={other} lang={alternate}>{english?'ES':'EN'}</a>
+</header>
+<main class="wrap"><slot/></main>
+<footer class="wrap" id="contact">
+<h2>{english?'Contact':'Contacto'}</h2>
+<a href="mailto:ferran.gb.04@gmail.com">ferran.gb.04@gmail.com</a>
+<a href="https://github.com/PRIM2">GitHub</a>
+<a href={cv} download>{english?'Download':'Descargar'} CV ↓</a>
+</footer>
+</body></html>
