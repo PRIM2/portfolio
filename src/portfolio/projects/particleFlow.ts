@@ -7,29 +7,29 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'La búsqueda de partículas de vida larga que puedan desintegrarse en partículas ordinarias requiere conocer el fondo del detector. Para ello, he estudiado qué partículas procedentes de las colisiones o generadas en el propio blindaje alcanzan las cámaras de detección.',
-        en: 'Searching for long-lived particles that may decay into ordinary particles requires an estimate of detector background. I studied which particles produced in the collisions or in the shielding itself reach the detector chambers.',
+        es: 'Para buscar desintegraciones de partículas de vida larga, primero hay que estimar el fondo del detector. Simulé el transporte de las partículas que nacen en las colisiones y de las que se generan en el blindaje para ver cuáles alcanzan las cámaras.',
+        en: 'To search for decays of long-lived particles, you first need an estimate of the detector background. I simulated the transport of particles produced in collisions and in the shielding to see which reached the chambers.',
       },
     },
     {
       kind: 'heading',
       text: {
-        es: 'De C++ a las primeras simulaciones',
-        en: 'From C++ to the first simulations',
+        es: 'Primeras simulaciones con Geant4',
+        en: 'First simulations with Geant4',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'He comenzado por aprender C++ y familiarizarme con Geant4. Para comprobar cómo se propagan las partículas en el modelo, he simulado primero un haz de protones en el vacío. Este caso sencillo me ha permitido comprobar la geometría y el registro de partículas antes de introducir materiales.',
-        en: 'I started by learning C++ and then learnt to use Geant4 to describe materials and track particles through them. A beam of protons travelling through a vacuum towards a detector gave me a simple case with a predictable outcome.',
+        es: 'Empecé aprendiendo C++ y Geant4. Mi primera prueba fue un haz de protones que viajaba por el vacío hacia un detector. Así pude comprobar la geometría y el registro de partículas antes de introducir materiales.',
+        en: 'I started by learning C++ and Geant4. For my first test I sent a proton beam through a vacuum towards a detector. That let me check the geometry and how particle entries were recorded before introducing any materials.',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'Después he integrado Pythia para generar colisiones de protones y HepMC3 para guardar los eventos. Al separar la generación, el transporte y el análisis en Python, he aprendido a diseñar módulos que puedo probar de forma independiente.',
-        en: 'I integrated Pythia to generate proton collisions and HepMC3 to store events. Separating generation, transport and Python analysis taught me to design modules that I could test independently.',
+        es: 'Usé Pythia para generar colisiones de protones y HepMC3 para guardar los eventos. Separé la generación, el transporte y el análisis en Python para poder probar cada etapa por su cuenta.',
+        en: 'I used Pythia to generate proton collisions and HepMC3 to store the events. I separated event generation, transport and analysis in Python so I could test each stage on its own.',
       },
     },
     {
@@ -42,22 +42,22 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'He utilizado FastDigi como referencia para contrastar casos concretos en vacío, en aire y con un muro de hormigón. A partir de los mismos eventos, he comparado el número de partículas, su energía y la dirección de llegada.',
-        en: 'I used FastDigi as a reference for specific tests in vacuum, in air and with a concrete wall. Using identical input events, I compared particle counts, energies and arrival directions.',
+        es: 'Probé ParticleFlow y FastDigi en vacío, en aire y con un muro de hormigón. Partí de los mismos eventos en ambos programas y comparé cuántas partículas llegaban al detector, con qué energía y desde qué dirección.',
+        en: 'I tested ParticleFlow and FastDigi in vacuum, in air and with a concrete wall. I fed both programs the same events and compared how many particles reached the detector, their energies and their directions of arrival.',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'Trabajar con el repositorio de otros colaboradores me ha enseñado a interpretar estilos de programación distintos y a identificar qué supuestos debía mantener para que las comparaciones fueran válidas.',
-        en: 'Working with collaborators’ code taught me to navigate different programming styles and identify the assumptions I needed to preserve for a valid comparison.',
+        es: 'Al leer el código de FastDigi tuve que distinguir los supuestos que podía mantener de las diferencias entre los programas, como las superficies donde registraban las partículas.',
+        en: 'Reading the FastDigi code meant working out which assumptions I could match and where the programs differed, including the surfaces where they recorded particles.',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'En ParticleFlow he generalizado la definición de las geometrías. Al separar la configuración del código de transporte, he podido modificar los materiales, las posiciones y las dimensiones de cada elemento sin recompilar el programa.',
-        en: 'In ParticleFlow I generalised the geometry definition. Separating configuration from transport code allowed me to change materials, positions and dimensions without recompiling the program.',
+        es: 'En ParticleFlow dejé la geometría en un archivo de configuración. Para cambiar un material, mover un bloque o variar su espesor, bastaba con editar ese archivo. No hacía falta recompilar.',
+        en: 'I put the ParticleFlow geometry in a configuration file. To change a material, move a block or adjust its thickness, I could edit that file without recompiling.',
       },
     },
     {
@@ -70,8 +70,8 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'Finalmente, he modelado una geometría realista del entorno de CODEX-β, con dos bloques de plomo, un centelleador, un muro de hormigón y las cámaras de detección. Las gráficas muestran cómo cambian la energía, la dirección y el número de partículas que llegan a distintas partes del montaje.',
-        en: 'I then modelled the proposed CODEX-β layout with two lead blocks, a scintillator, a concrete wall and the detector chambers. The plots show how the energy, direction and number of particles vary across the assembly.',
+        es: 'Modelé el diseño previsto de CODEX-β con dos bloques de plomo, un centelleador, un muro de hormigón y las cámaras de detección. Las gráficas recogen la energía, la dirección y el número de partículas que entraron en cada elemento.',
+        en: 'I modelled the proposed CODEX-β layout with two lead blocks, a scintillator, a concrete wall and the detector chambers. The plots show how many particles entered each component, their energies and their directions of arrival.',
       },
     },
     {
@@ -101,23 +101,23 @@ export default {
       width: 1152,
       height: 504,
       caption: {
-        es: 'En la misma geometría, las cámaras RPC registraron solo 0,0027 entradas por evento. La distancia y la geometría también influyen en esta diferencia.',
-        en: 'In the same geometry, the RPC chambers recorded only 0.0027 entries per event. Distance and geometry also contribute to this difference.',
+        es: 'En la misma simulación, las cámaras de placas resistivas (RPC) registraron 0,0027 entradas por evento. Las cámaras están más lejos del punto de colisión y cubren un ángulo sólido menor.',
+        en: 'In the same simulation, the resistive plate chambers (RPCs) recorded 0.0027 entries per event. The chambers are further from the collision point and cover a smaller solid angle.',
       },
       lazy: true,
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'He automatizado un barrido de 175 configuraciones con 1.000 eventos por configuración. La escasez de entradas en las cámaras me ha llevado a revisar cómo interpretar los resultados. Para estudiar el efecto del plomo he utilizado las entradas en el muro como indicador indirecto del flujo hacia las cámaras, donde la variabilidad estadística dificultaba identificar una tendencia.',
-        en: 'I automated a scan of 175 configurations with 1,000 events each. Too few particles reached the chambers to distinguish a reliable trend. To study the effect of lead, I used entries into the wall as a proxy for the flux towards the chambers.',
+        es: 'Automaticé un barrido de 175 configuraciones con 1.000 eventos cada una. Llegaron tan pocas partículas a las cámaras que las fluctuaciones ocultaban cualquier tendencia. Para estudiar el efecto del plomo, usé las entradas en el muro como indicador indirecto del flujo hacia las cámaras.',
+        en: 'I automated a scan of 175 configurations with 1,000 events each. So few particles reached the chambers that fluctuations obscured any trend. To study the effect of lead, I used entries into the wall as a proxy for the flux towards the chambers.',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'En simulaciones independientes he observado que el beneficio de aumentar el espesor del blindaje empieza a disminuir a partir de unos 1,8 m de plomo y 2,6 m de hormigón.',
-        en: 'In separate simulations I found diminishing gains beyond approximately 1.8 m of lead and 2.6 m of concrete.',
+        es: 'En barridos separados, la reducción de entradas empezó a ser menor a partir de unos 1,8 m de plomo y 2,6 m de hormigón de espesor total. En el caso del hormigón, las reducciones adicionales eran comparables a las fluctuaciones estadísticas.',
+        en: 'In separate scans, the reduction in particle entries started to level off beyond total thicknesses of about 1.8 m of lead and 2.6 m of concrete. For concrete, the further reductions were comparable to the statistical fluctuations.',
       },
     },
   ],

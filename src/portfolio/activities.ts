@@ -31,8 +31,8 @@ export const activities: Activity[] = [
       en: 'ParticleFlow',
     },
     summary: {
-      es: 'En mi trabajo de fin de grado he desarrollado ParticleFlow para estimar el flujo de partículas ordinarias que llega a CODEX-β, el prototipo a escala de CODEX-b diseñado para el entorno del experimento LHCb del CERN.',
-      en: 'For my undergraduate thesis I developed ParticleFlow to estimate the flux of ordinary particles reaching CODEX-β, a small-scale CODEX-b demonstrator designed for the LHCb environment at CERN.',
+      es: 'Desarrollé ParticleFlow en mi trabajo de fin de grado para estimar cuántas partículas ordinarias llegan a las cámaras de CODEX-β, el prototipo a escala de CODEX-b para el entorno de LHCb en el CERN.',
+      en: 'For my undergraduate thesis I built ParticleFlow to estimate how many ordinary particles reach the chambers of CODEX-β, a small-scale CODEX-b demonstrator for the LHCb environment at CERN.',
     },
     shortTitle: {
       es: 'ParticleFlow (TFG)',
@@ -50,8 +50,8 @@ export const activities: Activity[] = [
       en: 'Numerical simulation on CPUs and GPUs',
     },
     summary: {
-      es: 'En el CITIC desarrollé simulaciones de advección en una y dos dimensiones y exploré la ecuación de Burgers en una dimensión. Utilicé C++, OpenMP y CUDA para estudiar la precisión y el rendimiento de los métodos numéricos.',
-      en: 'At CITIC I modelled advection in one and two dimensions and explored the one-dimensional Burgers equation. I studied numerical accuracy and performance using C++, OpenMP and CUDA.',
+      es: 'En el CITIC escribí programas en C++ para simular la advección en una y dos dimensiones. Comparé la precisión y los tiempos de ejecución con OpenMP y CUDA. También preparé un prototipo para la ecuación de Burgers en una dimensión.',
+      en: 'At CITIC I wrote C++ programs to simulate advection in one and two dimensions. I compared accuracy and runtime using OpenMP and CUDA. I also built a prototype for the one-dimensional Burgers equation.',
     },
     shortTitle: {
       es: 'Prácticas de investigación en el CITIC',
@@ -70,7 +70,7 @@ export const activities: Activity[] = [
     },
     summary: {
       es: 'Empecé este grado durante mis estudios de Nanociencia y lo compagino con el máster.',
-      en: 'I started this degree alongside Nanoscience and continue it alongside my master’s.',
+      en: 'I started this degree while studying Nanoscience. I now take it alongside my master’s.',
     },
     shortTitle: {
       es: 'Grado en Ingeniería Informática',
@@ -88,8 +88,8 @@ export const activities: Activity[] = [
       en: 'HyPer TolKit',
     },
     summary: {
-      es: 'El objetivo de HyPer TolKit es reunir los datos de perovskitas híbridas en una única base de datos para identificar tendencias y mejorar las predicciones antes de realizar ensayos en el laboratorio. El grupo UDCsolids del CICA me encargó esta herramienta de apoyo a la investigación cuando cursaba segundo de Nanociencia y Nanotecnología.',
-      en: 'HyPer TolKit brings hybrid perovskite data together in a single database to help researchers identify trends and refine predictions before laboratory testing. The UDCsolids group at CICA asked me to develop this research tool during the second year of my Nanoscience and Nanotechnology degree.',
+      es: 'En segundo de Nanociencia y Nanotecnología, el grupo UDCsolids del CICA me encargó una herramienta para comparar perovskitas híbridas. Reuní los datos en una base y desarrollé HyPer TolKit para detectar tendencias y elegir qué composiciones estudiar en el laboratorio.',
+      en: 'In my second year of Nanoscience and Nanotechnology, the UDCsolids group at CICA asked me to build a tool for comparing hybrid perovskites. I brought the data into one database and built HyPer TolKit to look for trends and shortlist compositions for lab testing.',
     },
     shortTitle: {
       es: 'HyPer TolKit',
@@ -107,8 +107,8 @@ export const activities: Activity[] = [
       en: 'Solid-state laboratory',
     },
     summary: {
-      es: 'Durante mis prácticas preparé, sinteticé y caractericé muestras de materiales. También desarrollé una API para un medidor de tensión valorado en 12.000 € que el laboratorio se planteaba retirar porque no conseguía hacerlo funcionar. El equipo carecía de conexión USB, así que tuve que programar el envío y la recepción de cada señal para poder leer las mediciones y representarlas gráficamente.',
-      en: 'During my internship I prepared, synthesised and characterised material samples. I also developed an API for a €12,000 voltage meter that the lab was considering retiring because it could no longer get it to work. The instrument had no USB connection, so I programmed the individual signals sent to and received from the device to read and plot the measurements.',
+      es: 'Durante mis prácticas preparé, sinteticé y caractericé muestras. En el laboratorio se planteaban retirar un medidor de tensión de 12.000 € porque no conseguían hacerlo funcionar. El aparato no tenía USB. Programé el intercambio de señales con el medidor y escribí una API para leer las mediciones y dibujar las gráficas.',
+      en: 'During my internship I prepared, synthesised and characterised samples. The lab was considering retiring a €12,000 voltage meter because they couldn’t get it to work. The meter had no USB port. I programmed the signals to and from the instrument and wrote an API to read and plot its measurements.',
     },
     shortTitle: {
       es: 'Prácticas de laboratorio en el CICA',
@@ -127,7 +127,7 @@ export const activities: Activity[] = [
     },
     summary: {
       es: 'Enseñé robótica básica, electrónica y Python a niños mediante ejercicios prácticos y pequeños proyectos con Arduino. También di clases de matemáticas a estudiantes de cursos anteriores de mi grado, con especial atención a la resolución de ecuaciones diferenciales.',
-      en: 'I taught children basic robotics, electronics and Python through hands-on exercises and small Arduino projects. I also tutored students in the earlier years of my degree programme in mathematics, focusing on how to solve differential equations.',
+      en: 'I taught children basic robotics, electronics and Python through hands-on exercises and small Arduino projects. I also tutored students from earlier years of my degree in maths, mainly on solving differential equations.',
     },
     shortTitle: {
       es: 'Docencia en programación y matemáticas',
@@ -145,8 +145,8 @@ export const activities: Activity[] = [
       en: 'Ballet',
     },
     summary: {
-      es: 'En A Coruña empecé a estudiar ballet sin experiencia previa y llegué a dedicarle unas quince horas semanales en el conservatorio. Ha sido la etapa más exigente de mi formación. Al esfuerzo físico se sumaba la dificultad de aprender una técnica completamente nueva. Me impresionó especialmente el nivel de exigencia que mis compañeros se imponían incluso fuera de las correcciones del profesorado. Esa experiencia cambió mi forma de trabajar y el nivel de rigor que me pido.',
-      en: 'I took up ballet in A Coruña with no prior training and spent around fifteen hours a week at the conservatory. It was the most demanding part of my education. Alongside the physical effort, I had to learn an unfamiliar technique from scratch. What struck me most was how much my classmates expected of themselves even without prompting from our teachers. That experience changed how I work and the standards I set for myself.',
+      es: 'Empecé ballet en A Coruña sin experiencia y llegué a dedicarle unas quince horas semanales en el conservatorio. Fue la etapa más exigente de mi formación. Aprender la técnica desde cero era tan difícil como el esfuerzo físico. Lo que más me impresionó fue ver cuánto se exigían mis compañeros sin esperar a que el profesor les corrigiera. Desde entonces me pido ese mismo rigor al trabajar.',
+      en: 'I took up ballet in A Coruña with no prior training and ended up spending about fifteen hours a week at the conservatory. It was the hardest part of my education. Learning the technique from scratch was as demanding as the physical work. What stayed with me was how much my classmates expected of themselves without waiting for a teacher to correct them. I’ve tried to bring that same rigour to my work since then.',
     },
     shortTitle: {
       es: 'Ballet en el CEDA',
@@ -236,12 +236,12 @@ export const activities: Activity[] = [
       en: 'Chess',
     },
     summary: {
-      es: 'Empecé a jugar al ajedrez a los seis años. Más adelante, un equipo de Alicante me invitó a competir como jugador federado. Al subir de nivel, la preparación de las partidas requería cada vez más horas de estudio y finalmente decidí dejar la competición.',
-      en: 'I started playing chess at six. A team in Alicante later invited me to join them as a registered competitive player. As the level of play rose, preparing for matches took increasingly long hours of study, and I eventually decided to step away from competition.',
+      es: 'Empecé a jugar al ajedrez a los seis años. Más adelante, un equipo de Alicante me invitó a competir como jugador federado. Cada vez dedicaba más horas a preparar las partidas. Al final decidí dejar de competir.',
+      en: 'I started playing chess at six. A team in Alicante later invited me to play in federation competitions. As I moved up, I spent more and more time preparing for matches. Eventually I decided to stop competing.',
     },
     shortTitle: {
       es: 'Ajedrez federado',
-      en: 'Federated chess',
+      en: 'Competitive chess',
     },
   },
   {
@@ -274,8 +274,8 @@ export const activities: Activity[] = [
       en: 'Scouts',
     },
     summary: {
-      es: 'Durante doce años formé parte del grupo scout Khanhiwara. Desde pequeño aprendí a organizar proyectos con personas de distintas edades, a asumir responsabilidades y a resolver por mi cuenta los imprevistos que surgían durante las actividades.',
-      en: 'I spent twelve years with the Khanhiwara scout group. From an early age, I learned to organise projects with people of different ages, take responsibility for my work and handle unexpected problems independently.',
+      es: 'Estuve doce años en el grupo scout Khanhiwara. Allí aprendí desde pequeño a organizar actividades con gente de distintas edades, a hacerme cargo de mi parte y a resolver los imprevistos que surgían.',
+      en: 'I spent twelve years with the Khanhiwara scout group. It’s where I learned to organise activities with people of different ages, take responsibility for my part and deal with problems as they came up.',
     },
     shortTitle: {
       es: 'Grupo scout Khanhiwara',

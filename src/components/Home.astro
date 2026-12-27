@@ -9,7 +9,20 @@ import { home, cv } from '../paths'
 interface Props { language: Language }
 const { language } = Astro.props
 const t = (es: string, en: string) => language === 'es' ? es : en
-const intro=t('Actualmente curso el Máster en Ciencias Actuariales en la Universidad Complutense de Madrid y el Grado en Ingeniería Informática en la UOC. Soy graduado en Nanociencia y Nanotecnología por la Universidade da Coruña, con experiencia en análisis de datos, simulación numérica y programación. Busco prácticas curriculares en Madrid en gestión de riesgos, banca o seguros.','I am currently pursuing a master’s in Actuarial Science at the Complutense University of Madrid and a degree in Computer Engineering at the UOC. I hold a degree in Nanoscience and Nanotechnology from the University of A Coruña and have experience in data analysis, numerical simulation and programming. I am seeking an internship in Madrid in risk management, banking or insurance as part of my master’s programme.')
+const workflowTree = `context/
+├── index.md
+├── context_original/
+└── context_IA/
+output/
+skills/
+├── index.md
+└── skill1/
+AGENTS.md
+Promt.md`
+const intro = t(
+  'Estudio Ciencias Actuariales en la Universidad Complutense de Madrid y compagino el máster con el Grado en Ingeniería Informática en la UOC. Me gradué en Nanociencia y Nanotecnología en la Universidade da Coruña, donde trabajé con datos y programé simulaciones numéricas. Busco prácticas curriculares en Madrid en gestión de riesgos, banca o seguros.',
+  'I’m studying for a master’s in Actuarial Science at the Complutense University of Madrid and a Computer Engineering degree at the UOC. I graduated in Nanoscience and Nanotechnology from the Universidade da Coruña, where I worked with data and wrote numerical simulations. I’m looking for an internship in Madrid in risk management, banking or insurance as part of my master’s.'
+)
 const skills: { name: Translation; description: Translation }[] = [
   {
     "name": {
@@ -100,22 +113,133 @@ const skills: { name: Translation; description: Translation }[] = [
       </div>
     ))}
   </dl>
+  <div class="workflow">
+    <h3>{t('Mi flujo de trabajo con Codex', 'My workflow with Codex')}</h3>
+    <p class="workflow-intro">{t(
+      'Uso Codex para avanzar con más eficiencia al programar y elaborar informes. Preparar las fuentes y definir bien cada encargo reduce el tiempo que dedico a repetir instrucciones o aclarar qué necesito. También me permite reservar más espacio en el contexto para el código o los documentos que el agente debe analizar.',
+      'I use Codex to work more efficiently on code and reports. Preparing the sources and defining each task up front saves me time repeating instructions or clarifying what I need. It also leaves more room in the context window for the code or documents the agent needs to analyse.'
+    )}</p>
+    <div class="workflow-body">
+      <div class="workflow-copy">
+        <div>
+          <h4>{t('Preparo las fuentes', 'Preparing the sources')}</h4>
+          <p>{t(
+            'Guardo los originales aparte y anonimizo las copias que voy a compartir. Según el documento, preparo una versión en Markdown o LaTeX para conservar la estructura del texto o de las fórmulas. Después, dejo en un índice una breve descripción de cada fuente. Así el agente puede abrir solo los archivos que necesita y dedicar menos tokens a material ajeno al encargo.',
+            'I keep the original files separate and anonymise the copies I plan to share. Depending on the document, I prepare a Markdown or LaTeX version to preserve the structure of the text or equations. I then add a short description of each source to an index. The agent can open just the files it needs and spend fewer tokens on material unrelated to the task.'
+          )}</p>
+        </div>
+        <div>
+          <h4>{t('Defino el encargo', 'Defining the task')}</h4>
+          <p>
+            {t('En', 'In')} <code>AGENTS.md</code> {t('dejo las instrucciones comunes para que cada agente pueda consultarlas sin que tenga que repetirlas en cada solicitud. Organizo las guías por tarea en', 'I keep the shared project instructions so each agent can look them up without my repeating them in every request. I organise the guides by task in')} <code>skills/</code>{t('. Con el índice, cada agente localiza las guías de su encargo y usa las herramientas que necesita. Así reserva espacio en su ventana de contexto para las fuentes y el trabajo que tiene entre manos.', '. The index helps each agent find the guides for its task and use the tools it needs. This leaves room in its context window for the sources and the work at hand.')}
+          </p>
+          <p>
+            {t('Cuando un encargo requiere más análisis, lo preparo en', 'When a task needs more analysis, I draft it in')} <code>Promt.md</code>{t('. Ahí concreto qué problema quiero resolver, qué fuentes debe consultar el agente y qué espero que me entregue.', '. I spell out the problem, which sources the agent should consult and what I expect it to deliver.')}
+          </p>
+        </div>
+        <div>
+          <h4>{t('Reparto y reviso el trabajo', 'Delegating and reviewing the work')}</h4>
+          <p>{t(
+            'Si hay tareas que pueden avanzar en paralelo, las reparto entre agentes con un objetivo y unas fuentes concretas para cada uno. Algunas habilidades incluyen sus propios criterios de evaluación o pruebas. Cuando la habilidad no trae comprobaciones, las preparo para el encargo. Por ejemplo, pruebo que el código haga lo que pedí o cotejo las afirmaciones del informe con las fuentes. Después de verificar las entregas, las integro y guardo el resultado en la carpeta de salida.',
+            'When tasks can run in parallel, I give each agent a specific goal and the sources it needs. Some skills include their own evaluation criteria or tests. If the skill has no built-in checks, I prepare them for the task. For example, I test whether the code does what I asked or check the report’s claims against its sources. Once I’ve verified the results, I bring them together and save the finished work in the output folder.'
+          )}</p>
+        </div>
+      </div>
+      <figure class="workflow-structure">
+        <figcaption>{t('Ejemplo de estructura de proyecto', 'Example project structure')}</figcaption>
+        <pre><code>{workflowTree}</code></pre>
+      </figure>
+    </div>
+  </div>
 </section>
 <section id="about">
   <h2><span class="num">4.</span> {t('Sobre mí','About me')}</h2>
   <div class="about">
     <p>{t(
-      'Me gusta trabajar en equipo y participar desde el principio en la definición de los objetivos y la forma de abordarlos. Me ilusiona involucrarme en proyectos en los que tengo mucho que aprender, especialmente cuando puedo compartir ese proceso con otras personas.',
-      'I enjoy working in a team and helping to set goals and decide how to achieve them from the outset. I’m particularly drawn to projects where I have a lot to learn, especially when I can share that experience with others.'
+      'Soy una persona independiente, tanto en las decisiones que han marcado mi formación como en mi manera de trabajar. A los 18 años me trasladé de Alicante a A Coruña para estudiar y hoy continúo mi formación en Madrid. En los proyectos, esa independencia se traduce en tomar la iniciativa y aprender por mi cuenta lo que necesito para avanzar.',
+      'I’m independent in how I make decisions about my education and how I approach my work. At 18, I moved from Alicante to A Coruña to study, and I now continue my studies in Madrid. On projects, that independence means taking the initiative and learning what I need to move the work forward.'
     )}</p>
     <p>{t(
-      'Soy cercano y valoro el buen humor y la confianza para hablar con franqueza entre compañeros.',
-      'I’m approachable and value a sense of humour and the trust to speak openly with colleagues.'
+      'Me gusta entender cómo funcionan las cosas y aprovechar lo que aprendo para resolver problemas del equipo. Durante mis prácticas en el CICA, el laboratorio se planteaba retirar un medidor de tensión de 12.000 € porque era antiguo, no era compatible con USB y el personal no sabía cómo utilizarlo. Averigüé cómo se comunicaba el instrumento y escribí una pequeña API con la que mis compañeros podían utilizarlo, leer las mediciones y generar gráficas sin depender de un informático.',
+      'I like finding out how things work and using what I learn to solve problems for the team. During my internship at CICA, the lab was considering retiring a €12,000 voltage meter because it was old, had no USB support and the staff didn’t know how to use it. I worked out how the instrument communicated and wrote a small API so my colleagues could operate it, read measurements and plot them without relying on a programmer.'
     )}</p>
     <p>{t(
-      'En mi trabajo soy constante y exigente con los detalles. Cuando algo se me resiste, dedico tiempo a entender dónde está la dificultad, probar distintas soluciones y contrastarlas con el equipo.',
-      'I’m persistent and pay close attention to detail. When I get stuck, I take the time to understand what’s causing the problem, try different solutions and discuss them with the team.'
+      'En el trabajo en equipo valoro la confianza para compartir una idea que aún estoy desarrollando, pedir ayuda cuando me atasco y hablar con franqueza sobre lo que podemos mejorar. Me gusta que esas conversaciones se den con naturalidad y buen humor.',
+      'In a team, I value being able to share an idea I’m still working through, ask for help when I’m stuck and speak frankly about what we can improve. I enjoy working with people who can have those conversations openly and with a sense of humour.'
+    )}</p>
+    <p>{t(
+      'Soy exigente conmigo mismo, y al empezar ballet desde cero me impresionó ver cómo mis compañeros seguían afinando un movimiento por su cuenta entre las correcciones del profesor. En mi trabajo procuro aplicar esa misma disciplina, volviendo sobre un detalle hasta entender qué puedo mejorar.',
+      'I set high standards for myself, and when I took up ballet from scratch I was struck by how my classmates kept refining a movement on their own between corrections from the teacher. I try to bring that same discipline to my work by going back over a detail until I understand what I can improve.'
     )}</p>
   </div>
 </section>
 </Layout>
+
+<style>
+  .workflow {
+    grid-column: 1 / -1;
+    margin-top: 32px;
+    padding: clamp(20px, 4vw, 48px);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    background: #f0f3ed;
+  }
+
+  .workflow h3 {
+    font-size: clamp(30px, 4vw, 52px);
+    margin-bottom: 24px;
+  }
+
+  .workflow-intro {
+    max-width: 75ch;
+    margin-bottom: 28px;
+  }
+
+  .workflow-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .workflow-copy {
+    display: grid;
+    gap: 22px;
+    max-width: 62ch;
+  }
+
+  .workflow-copy h4 {
+    margin-bottom: 6px;
+    font-weight: 650;
+  }
+
+  .workflow-copy p + p {
+    margin-top: 12px;
+  }
+
+  .workflow-structure {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .workflow-structure figcaption {
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .workflow-structure pre {
+    font-size: 14px;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 760px) {
+    .workflow-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

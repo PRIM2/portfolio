@@ -13,15 +13,15 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'En julio de 2025 hice 140 horas de prácticas en el departamento de Matemáticas del CITIC. Empecé sumando vectores para entender cuánto cuesta repartir un cálculo. Después estudié un problema de advección, que describe cómo se desplaza una magnitud arrastrada por un flujo.',
-        en: 'In July 2025 I completed a 140-hour internship in the mathematics department at CITIC. I started by adding vectors to understand the cost of distributing a calculation. I then studied advection, which describes how a flow carries a quantity along.',
+        es: 'Hice 140 horas de prácticas en el departamento de Matemáticas del CITIC en julio de 2025. Empecé con sumas de vectores para medir cuándo compensaba repartir el cálculo entre varios hilos. Después pasé a la advección lineal, que describe cómo un flujo desplaza un perfil sin deformarlo.',
+        en: 'I spent 140 hours in the mathematics department at CITIC in July 2025. I started with vector addition to measure when splitting the work across threads paid off. I then moved on to linear advection, where a flow carries a profile along without changing its shape.',
       },
     },
     {
       kind: 'paragraph',
       text: {
-        es: 'Para resolver el problema en una dimensión dividí el espacio en celdas y apliqué un método de volúmenes finitos. Guardé por separado el estado anterior y el siguiente para poder actualizar muchas celdas en paralelo. La animación ilustra uno de los casos que estudié, el transporte de una onda senoidal a velocidad constante.',
-        en: 'For the one-dimensional problem I divided space into cells and implemented a finite-volume method. Keeping the current and next states separate let me update many cells in parallel. The animation illustrates one example, a sine wave travelling at constant speed.',
+        es: 'Dividí el dominio unidimensional en celdas y apliqué un método de volúmenes finitos. Para calcular el siguiente paso, cada celda necesita los valores del paso anterior. Los guardé en un búfer separado para actualizar varias celdas en paralelo. La animación muestra una onda senoidal que avanza a velocidad constante.',
+        en: 'I divided the one-dimensional domain into cells and used a finite-volume method. Each cell needs values from the previous time step. I kept those values in a separate buffer so several cells could be updated in parallel. The animation shows a sine wave travelling at constant speed.',
       },
     },
     {
@@ -37,8 +37,8 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'En dos dimensiones trabajé con ondas senoidales y perfiles gaussianos. El reto era trasladar una superficie en dos direcciones y conservar su forma al cruzar los bordes de una malla periódica. Con OpenMP repartí las filas entre los hilos del procesador. Con CUDA asigné cada celda a un hilo de la GPU.',
-        en: 'In two dimensions I worked with sinusoidal waves and Gaussian profiles. The challenge was to move a surface along both axes while preserving its shape across periodic boundaries. I distributed rows across CPU threads with OpenMP and assigned individual cells to GPU threads with CUDA.',
+        es: 'En dos dimensiones probé ondas senoidales y perfiles gaussianos en una malla periódica. Al salir por un borde, el perfil reaparece por el opuesto. Con OpenMP repartí filas entre los hilos de la CPU. En CUDA asigné un hilo de la GPU a cada celda.',
+        en: 'In two dimensions I tested sine waves and Gaussian profiles on a periodic grid. A profile leaving one edge reappears at the opposite edge. With OpenMP I split the rows across CPU threads. In CUDA I assigned one GPU thread to each cell.',
       },
     },
     {
@@ -51,8 +51,8 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'Después exploré un problema no lineal. En la ecuación de Burgers sin viscosidad, cada parte de la onda se desplaza a una velocidad que depende de su amplitud. Esto permite que una parte alcance a otra y el perfil se vuelva cada vez más abrupto. Desarrollé un prototipo con OpenMP que actualiza cada celda a partir de la diferencia entre los flujos que entran y salen.',
-        en: 'I then explored a nonlinear problem. In the inviscid Burgers equation, each part of the wave moves at a speed that depends on its amplitude. One part can catch up with another, steepening the profile. I developed an OpenMP prototype that updates each cell using the difference between incoming and outgoing fluxes.',
+        es: 'En la ecuación de Burgers sin viscosidad, la velocidad de cada parte de la onda depende del valor local de la solución. Una parte puede alcanzar a otra y hacer más pronunciado el perfil. Escribí un prototipo con OpenMP que actualiza cada celda con la diferencia entre el flujo entrante y el saliente.',
+        en: 'In the inviscid Burgers equation, the speed of each part of the wave depends on the local value of the solution. One part can catch up with another and steepen the profile. I wrote an OpenMP prototype that updates each cell using the difference between its incoming and outgoing fluxes.',
       },
     },
     {
@@ -65,15 +65,15 @@ export default {
     {
       kind: 'paragraph',
       text: {
-        es: 'Comparé la aproximación con la solución analítica y medí el error. Con ROOT y FFmpeg preparé animaciones para observar cómo cambiaba la forma de la onda a medida que avanzaba.',
-        en: 'I compared the approximation with the analytical solution and measured the error. Using ROOT and FFmpeg, I created animations to examine how the wave changed shape as it travelled.',
+        es: 'Medí el error comparando la aproximación con la solución analítica. Dibujé ambas con ROOT y monté los fotogramas con FFmpeg para ver en qué se separaban los perfiles a medida que avanzaba la onda.',
+        en: 'I measured the error against the analytical solution. I plotted both solutions with ROOT and assembled the frames with FFmpeg to see where the profiles diverged as the wave travelled.',
       },
     },
     {
       kind: 'timings',
       caption: {
-        es: 'Advección 2D · Ejemplo de tiempos de ejecución',
-        en: '2D advection · Example execution times',
+        es: 'Tiempos de advección 2D registrados durante las prácticas',
+        en: '2D advection runtimes recorded during the internship',
       },
       measurements: [
         {
@@ -126,6 +126,13 @@ export default {
           milliseconds: 78,
         },
       ],
+    },
+    {
+      kind: 'paragraph',
+      text: {
+        es: 'La CPU era un Intel Core i5-11400H. La memoria no identifica el modelo de GPU. El cronómetro de CUDA arrancaba después de reservar memoria y copiar los datos a la GPU, y se detenía antes de recuperar el resultado. Los 78 ms corresponden a ese tramo del cálculo. La comparación queda pendiente de reproducir con el mismo alcance de medida en CPU y GPU.',
+        en: 'The CPU was an Intel Core i5-11400H. The report does not identify the GPU model. The CUDA timer started after allocating memory and copying data to the GPU, and stopped before the result was copied back. The 78 ms figure covers that part of the computation. The comparison still needs to be reproduced with equivalent timing on the CPU and GPU.',
+      },
     },
   ],
 } satisfies Project

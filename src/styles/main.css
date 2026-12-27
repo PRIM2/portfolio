@@ -1,6 +1,10 @@
 @import 'tailwindcss' source('../');
 :root{--ink:#172928;--accent:#00685e;--paper:#faf9f4;--rule:#ced3ca;--muted:#51615e;--serif:'Newsreader Variable',Georgia,serif}
 body{background:var(--paper);color:var(--ink);font:17px/1.55 'DM Sans Variable',sans-serif}
+main :is(p:not(.meta),dd,figcaption){
+  text-align:justify;
+  hyphens:auto;
+}
 .wrap{width:min(88%,1280px);margin:auto}
 header{height:88px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:550}
 .mark{font:650 34px/1 var(--serif);letter-spacing:-.07em;padding-top:7px}
