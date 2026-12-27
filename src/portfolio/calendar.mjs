@@ -14,3 +14,12 @@ export function yearsIn(range) {
 export function endYear(end, range = calendar) {
   return end === 'ongoing' ? range.last : end
 }
+
+/** @param {{start: number, end: number | 'ongoing', startsInSeptember?: true, endsBeforeSeptember?: true}} activity */
+export function barYears(activity, range = calendar) {
+  const { start, end, startsInSeptember, endsBeforeSeptember } = activity
+  return {
+    from: start + (startsInSeptember ? 0.5 : 0),
+    until: endYear(end, range) + (end !== 'ongoing' && endsBeforeSeptember ? 0.5 : 1),
+  }
+}

@@ -1,7 +1,7 @@
 ---
 import { events } from '../data'
 import { categories, period, type Language } from '../portfolio/model'
-import { calendar, yearsIn, endYear } from '../portfolio/calendar.mjs'
+import { barYears, calendar, yearsIn, endYear } from '../portfolio/calendar.mjs'
 import { home } from '../paths'
 
 interface Props { language: Language }
@@ -9,6 +9,7 @@ const { language } = Astro.props
 const years = yearsIn(calendar)
 const t = (es: string, en: string) => language === 'es' ? es : en
 const filters = Object.values(categories)
+const rows = events.filter(activity => !activity.timelineParent)
 const timelineStyle = {
   '--first': calendar.first,
   '--last': calendar.last,
@@ -36,12 +37,14 @@ const timelineStyle = {
     <div>{years.map(year => <button type="button" disabled data-year={year} aria-pressed="false">{year}</button>)}</div>
   </div>
   <div id="rows">
-    {events.map(activity => {
+    {rows.map(activity => {
       const tags = activity.categories.map(key => categories[key])
+      const children = events.filter(child => child.timelineParent === activity.id)
       const end = endYear(activity.end)
+      const { from, until } = barYears(activity)
       const barStyle = {
-        '--from': activity.start,
-        '--to': end,
+        '--from': from,
+        '--until': until,
         '--color': tags[0].color,
       }
       return (
@@ -55,6 +58,19 @@ const timelineStyle = {
             <time>{period(activity, language)}</time> · {activity.organization}
             <p>{activity.summary[language]}</p>
             {activity.projectLabel && <a href={home(language)+activity.id+'/'}>{activity.projectLabel[language]}</a>}
+            {children.length > 0 && (
+              <ul class="timeline-activities" role="list">
+                {children.map(child => (
+                  <li id={child.id} data-start={child.start} data-end={endYear(child.end)}
+                    data-cats={child.categories.map(key => categories[key].code).join(',')}>
+                    <h4>{(child.shortTitle ?? child.title)[language]}</h4>
+                    <time>{period(child, language)}</time> · {child.organization}
+                    <p>{child.summary[language]}</p>
+                    {child.projectLabel && <a href={home(language)+child.id+'/'}>{child.projectLabel[language]}</a>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </details>
       )
@@ -74,7 +90,10 @@ const timelineStyle = {
   const order = chart.querySelector<HTMLButtonElement>('#order')!
   const buttons = chart.querySelectorAll<HTMLButtonElement>('[data-cat]')
   const rows = chart.querySelector('#rows')!
-  const items = [...rows.querySelectorAll('details')]
+  const items = [...rows.querySelectorAll<HTMLDetailsElement>(':scope > details')]
+  const childrenByRow = new Map(items.map(item => [
+    item, [...item.querySelectorAll<HTMLLIElement>('.timeline-activities > li')],
+  ]))
   const empty = chart.querySelector<HTMLElement>('#empty')!
   const range = chart.querySelector<HTMLButtonElement>('#range')!
   const axis = chart.querySelectorAll<HTMLButtonElement>('[data-year]')
@@ -106,18 +125,33 @@ const timelineStyle = {
       button.setAttribute('aria-pressed', String(value === selected))
     })
 
-    const sorted = ascending ? [...items].reverse() : items
-    sorted.forEach(item => {
+    function matches(item: HTMLElement) {
       const start = Number(item.dataset.start)
       const end = Number(item.dataset.end)
       const tags = item.dataset.cats!.split(',')
       const outsideYear = selected > 0 && (selected < start || selected > end)
-      item.hidden = end < first || outsideYear || (category !== '-1' && !tags.includes(category))
+      return end >= first && !outsideYear && (category === '-1' || tags.includes(category))
+    }
+
+    const sorted = ascending ? [...items].reverse() : items
+    sorted.forEach(item => {
+      const children = childrenByRow.get(item)!
+      const sortedChildren = ascending ? [...children].reverse() : children
+      sortedChildren.forEach(child => {
+        child.hidden = !matches(child)
+        child.parentElement!.append(child)
+      })
+      const rowMatches = matches(item)
+      const hasMatchingChild = children.some(child => !child.hidden)
+      item.hidden = !rowMatches && !hasMatchingChild
+      if (!rowMatches && hasMatchingChild) item.open = true
+
+      const tags = item.dataset.cats!.split(',')
       const bar = item.querySelector<HTMLElement>('.track span')!
       const [primary, secondary] = tags.map(tag => colors.get(tag)!)
       const combined = secondary ? 'linear-gradient(to bottom,' + primary + ' 50%,' + secondary + ' 50%)' : primary
-      bar.style.setProperty('--color', colors.get(category) ?? combined)
-      bar.toggleAttribute('data-continued', start < first)
+      bar.style.setProperty('--color', rowMatches ? colors.get(category) ?? combined : combined)
+      bar.toggleAttribute('data-continued', Number(item.dataset.start) < first)
       rows.append(item)
     })
     empty.hidden = items.some(item => !item.hidden)
@@ -145,3 +179,26 @@ const timelineStyle = {
   window.onpopstate = () => update()
   update()
 </script>
+<style>
+  .timeline-activities {
+    margin: 20px 0 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--rule);
+  }
+
+  .timeline-activities li {
+    padding-block: 12px;
+  }
+
+  .timeline-activities:not(:has(li:not([hidden]))) {
+    display: none;
+  }
+
+  .timeline-activities li:not([hidden]) ~ li:not([hidden]) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .timeline-activities h4 {
+    font-weight: 650;
+  }
+</style>

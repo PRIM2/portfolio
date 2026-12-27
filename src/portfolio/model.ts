@@ -32,8 +32,11 @@ export const categories = {
 export type Category = keyof typeof categories
 export interface Activity {
   id: string
+  timelineParent?: string
   start: number
   end: number | 'ongoing'
+  startsInSeptember?: true
+  endsBeforeSeptember?: true
   categories: [Category, ...Category[]]
   organization: string
   title: Translation

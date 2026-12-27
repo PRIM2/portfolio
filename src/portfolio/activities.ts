@@ -5,6 +5,7 @@ export const activities: Activity[] = [
     id: 'ucm',
     start: 2026,
     end: 'ongoing',
+    startsInSeptember: true,
     categories: ['education'],
     organization: 'UCM · Madrid',
     title: {
@@ -12,8 +13,8 @@ export const activities: Activity[] = [
       en: 'Master’s in Actuarial Science',
     },
     summary: {
-      es: 'Estudio la valoración de seguros de vida y rentas, las cópulas y el análisis de pérdidas extremas con R.',
-      en: 'I study life insurance and annuity valuation, copulas and extreme losses using R.',
+      es: 'El máster incluye la valoración actuarial de seguros de vida y rentas a partir de hipótesis de mortalidad y descuento. En modelización del riesgo, la formación abarca el uso de cópulas para estudiar la dependencia en cola y su efecto sobre la distribución de pérdidas agregadas, así como la estimación del VaR y del Expected Shortfall mediante la teoría de valores extremos.',
+      en: 'The master’s programme covers the actuarial valuation of life insurance and annuities under mortality and discounting assumptions. Risk modelling covers copulas and the effect of tail dependence on aggregate loss distributions, as well as the estimation of VaR and Expected Shortfall using extreme value theory.',
     },
     shortTitle: {
       es: 'Máster en Ciencias Actuariales',
@@ -22,6 +23,7 @@ export const activities: Activity[] = [
   },
   {
     id: 'monte-carlo',
+    timelineParent: 'udc',
     start: 2025,
     end: 2026,
     categories: ['projects', 'education'],
@@ -41,6 +43,7 @@ export const activities: Activity[] = [
   },
   {
     id: 'citic',
+    timelineParent: 'udc',
     start: 2025,
     end: 2025,
     categories: ['experience', 'projects'],
@@ -62,6 +65,7 @@ export const activities: Activity[] = [
     id: 'uoc',
     start: 2024,
     end: 'ongoing',
+    startsInSeptember: true,
     categories: ['education'],
     organization: 'UOC',
     title: {
@@ -69,8 +73,8 @@ export const activities: Activity[] = [
       en: 'Computer Engineering',
     },
     summary: {
-      es: 'Empecé este grado durante mis estudios de Nanociencia y lo compagino con el máster.',
-      en: 'I started this degree while studying Nanoscience. I now take it alongside my master’s.',
+      es: 'El grado en Ingeniería Informática me ha dado un método para diagnosticar fallos y resultados inesperados. Empiezo por reproducir el problema en un caso sencillo y reviso cada etapa del proceso hasta identificar su causa. Este enfoque me permite resolver incidencias con autonomía y, cuando son recurrentes, desarrollar soluciones que otros miembros del equipo puedan verificar y mantener.',
+      en: 'Studying computer engineering has taught me a systematic way to diagnose failures and unexpected results. I start by reproducing the problem in a simple case, then review each step to identify its cause. This approach helps me resolve issues independently and develop solutions for recurring problems that other team members can verify and maintain.',
     },
     shortTitle: {
       es: 'Grado en Ingeniería Informática',
@@ -79,6 +83,7 @@ export const activities: Activity[] = [
   },
   {
     id: 'hypertoolkit',
+    timelineParent: 'udc',
     start: 2024,
     end: 2025,
     categories: ['projects'],
@@ -98,6 +103,7 @@ export const activities: Activity[] = [
   },
   {
     id: 'cica',
+    timelineParent: 'udc',
     start: 2024,
     end: 2024,
     categories: ['experience'],
@@ -119,6 +125,8 @@ export const activities: Activity[] = [
     id: 'teaching',
     start: 2023,
     end: 2026,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['experience'],
     organization: 'Play Code Academy / Freelance',
     title: {
@@ -138,6 +146,8 @@ export const activities: Activity[] = [
     id: 'ballet',
     start: 2023,
     end: 2026,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['personal'],
     organization: 'CEDA · A Coruña',
     title: {
@@ -176,6 +186,8 @@ export const activities: Activity[] = [
     id: 'udc',
     start: 2022,
     end: 2026,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['education'],
     organization: 'UDC · A Coruña',
     title: {
@@ -195,6 +207,8 @@ export const activities: Activity[] = [
     id: 'ies',
     start: 2020,
     end: 2022,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['education'],
     organization: 'IES Jorge Juan · Alicante',
     title: {
@@ -210,6 +224,8 @@ export const activities: Activity[] = [
     id: 'sax',
     start: 2015,
     end: 2022,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['personal'],
     organization: 'CPMA · Alicante',
     title: {
@@ -267,6 +283,8 @@ export const activities: Activity[] = [
     id: 'scouts',
     start: 2010,
     end: 2022,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['personal'],
     organization: 'G. S. Khanhiwara · Alicante',
     title: {
@@ -286,6 +304,8 @@ export const activities: Activity[] = [
     id: 'band',
     start: 2009,
     end: 2022,
+    startsInSeptember: true,
+    endsBeforeSeptember: true,
     categories: ['personal'],
     organization: 'UMCA · Alicante',
     title: {

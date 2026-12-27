@@ -16,9 +16,10 @@ const workflowTree = `context/
 output/
 skills/
 ├── index.md
+├── issues.log
 └── skill1/
 AGENTS.md
-Promt.md`
+promt.md`
 const intro = t(
   'Estudio Ciencias Actuariales en la Universidad Complutense de Madrid y compagino el máster con el Grado en Ingeniería Informática en la UOC. Me gradué en Nanociencia y Nanotecnología en la Universidade da Coruña, donde trabajé con datos y programé simulaciones numéricas. Busco prácticas curriculares en Madrid en gestión de riesgos, banca o seguros.',
   'I’m studying for a master’s in Actuarial Science at the Complutense University of Madrid and a Computer Engineering degree at the UOC. I graduated in Nanoscience and Nanotechnology from the Universidade da Coruña, where I worked with data and wrote numerical simulations. I’m looking for an internship in Madrid in risk management, banking or insurance as part of my master’s.'
@@ -134,7 +135,7 @@ const skills: { name: Translation; description: Translation }[] = [
             {t('En', 'In')} <code>AGENTS.md</code> {t('dejo las instrucciones comunes para que cada agente pueda consultarlas sin que tenga que repetirlas en cada solicitud. Organizo las guías por tarea en', 'I keep the shared project instructions so each agent can look them up without my repeating them in every request. I organise the guides by task in')} <code>skills/</code>{t('. Con el índice, cada agente localiza las guías de su encargo y usa las herramientas que necesita. Así reserva espacio en su ventana de contexto para las fuentes y el trabajo que tiene entre manos.', '. The index helps each agent find the guides for its task and use the tools it needs. This leaves room in its context window for the sources and the work at hand.')}
           </p>
           <p>
-            {t('Cuando un encargo requiere más análisis, lo preparo en', 'When a task needs more analysis, I draft it in')} <code>Promt.md</code>{t('. Ahí concreto qué problema quiero resolver, qué fuentes debe consultar el agente y qué espero que me entregue.', '. I spell out the problem, which sources the agent should consult and what I expect it to deliver.')}
+            {t('Cuando un encargo requiere más análisis, lo preparo en', 'When a task needs more analysis, I draft it in')} <code>promt.md</code>{t('. Ahí concreto qué problema quiero resolver, qué fuentes debe consultar el agente y qué espero que me entregue.', '. I spell out the problem, which sources the agent should consult and what I expect it to deliver.')}
           </p>
         </div>
         <div>
@@ -143,6 +144,9 @@ const skills: { name: Translation; description: Translation }[] = [
             'Si hay tareas que pueden avanzar en paralelo, las reparto entre agentes con un objetivo y unas fuentes concretas para cada uno. Algunas habilidades incluyen sus propios criterios de evaluación o pruebas. Cuando la habilidad no trae comprobaciones, las preparo para el encargo. Por ejemplo, pruebo que el código haga lo que pedí o cotejo las afirmaciones del informe con las fuentes. Después de verificar las entregas, las integro y guardo el resultado en la carpeta de salida.',
             'When tasks can run in parallel, I give each agent a specific goal and the sources it needs. Some skills include their own evaluation criteria or tests. If the skill has no built-in checks, I prepare them for the task. For example, I test whether the code does what I asked or check the report’s claims against its sources. Once I’ve verified the results, I bring them together and save the finished work in the output folder.'
           )}</p>
+          <p>
+            {t('En', 'In')} <code>skills/issues.log</code> {t('anoto los problemas de desarrollo que pueden repetirse, qué intentos fallaron y qué solución funcionó. Si el mismo problema aparece en otra sesión, el agente puede partir de la solución ya probada y evitar tener que repetir toda la búsqueda y la secuencia de pruebas.', 'I record development problems that might come up again, which attempts failed and what fixed them. If the same problem comes up in another session, the agent can start with the fix that already worked and skip repeating the search and trials that led to it.')}
+          </p>
         </div>
       </div>
       <figure class="workflow-structure">

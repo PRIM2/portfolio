@@ -22,7 +22,7 @@ export async function comparePages(page, update) {
     for (const slug of ['', 'monte-carlo', 'citic', 'hypertoolkit']) {
       const name = language + '-' + (slug || 'home')
       await page.goto(
-        (language === 'es' ? './' : 'en/') + (slug ? slug + '/' : '')
+        (language === 'es' ? 'es/' : './') + (slug ? slug + '/' : '')
       )
       if (!slug) await page.waitForSelector('#order')
       await page.evaluate(async () => {
@@ -61,7 +61,7 @@ export async function comparePages(page, update) {
       }
       if (!slug) {
         await page.click('#range')
-        await page.click('#teaching summary')
+        await page.click('#udc summary')
         await page.mouse.move(0, 0)
         await snapshot(
           name + '-expanded.png',

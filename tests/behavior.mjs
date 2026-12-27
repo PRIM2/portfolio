@@ -6,14 +6,23 @@ export async function checkTimeline(page) {
   await page.waitForSelector('#order')
   const ids = () =>
     page
-      .locator('#rows details:visible')
+      .locator('#rows > details:visible')
       .evaluateAll((rows) => rows.map((row) => row.id))
+  const degree = page.locator('#udc')
+  const projects = ['monte-carlo', 'citic', 'hypertoolkit']
+  const projectIds = () => degree.locator('li:visible').evaluateAll(items => items.map(item => item.id))
+  assert.deepEqual(await projectIds(), [])
+  assert.equal(await page.locator('#rows > details').count(), 12)
+  await degree.locator('summary').press('Enter')
+  assert.deepEqual(await projectIds(), [...projects, 'cica'])
+  assert.equal(await degree.locator('.track span').count(), 1)
+  await degree.locator('summary').press('Enter')
   assert(
     await page
       .locator('#band .track span')
       .evaluate((el) => el.hasAttribute('data-continued'))
   )
-  assert.match(await page.locator('#ucm time').textContent(), /actualidad/)
+  assert.match(await page.locator('#ucm time').textContent(), /present/)
   await page.click('#teaching summary')
   assert.match(
     await page.locator('#teaching .detail').innerText(),
@@ -22,53 +31,64 @@ export async function checkTimeline(page) {
   await page.selectOption('#year', '2024')
   assert.deepEqual(await ids(), [
     'uoc',
-    'hypertoolkit',
-    'cica',
     'teaching',
     'ballet',
     'udc',
   ])
+  await page.click('[data-cat="1"]')
+  assert.deepEqual(await ids(), ['teaching', 'udc'])
+  assert.deepEqual(await projectIds(), ['cica'])
   await page.click('[data-cat="2"]')
-  assert.deepEqual(await ids(), ['hypertoolkit'])
+  assert.deepEqual(await ids(), ['udc'])
+  assert.deepEqual(await projectIds(), ['hypertoolkit'])
   await page.selectOption('#year', '2025')
-  const projects = ['monte-carlo', 'citic', 'hypertoolkit']
-  assert.deepEqual(await ids(), projects)
-  assert.equal(
-    await page
-      .locator('#citic .track span')
-      .evaluate((el) => getComputedStyle(el).backgroundColor),
-    'rgb(76, 96, 142)'
-  )
+  assert.deepEqual(await ids(), ['udc'])
+  assert.deepEqual(await projectIds(), projects)
+  await page.click('[data-cat="1"]')
+  assert.deepEqual(await projectIds(), ['citic'])
+  await page.click('[data-cat="2"]')
   await page.click('#order')
   const reversed = [...projects].reverse()
-  assert.deepEqual(await ids(), reversed)
+  assert.deepEqual(await projectIds(), reversed)
   await page.goBack()
   await page.waitForSelector('#order[aria-pressed=false]')
-  assert.deepEqual(await ids(), projects)
+  assert.deepEqual(await projectIds(), projects)
   await page.goForward()
   await page.reload()
   await page.waitForSelector('#order[aria-pressed=true]')
-  assert.deepEqual(await ids(), reversed)
+  assert.deepEqual(await projectIds(), reversed)
   await page.click('#range')
   await page.click('[data-cat="-1"]')
-  assert.equal((await ids()).length, 16)
+  assert.equal((await ids()).length, 12)
   await page.selectOption('#year', '2011')
   assert.deepEqual(await ids(), ['band', 'scouts'])
 }
 
 export async function checkContent(page, root) {
   const cv = await readFile('public/CV-2026-v2.pdf')
-  for (const lang of ['', 'en/']) {
-    await page.goto(root + lang)
-    const other = root + (lang ? '' : 'en/')
-    assert.equal(await page.locator('#rows details').count(), 16)
+  for (const { prefix, language, otherPrefix, switchLabel, toolsLabel } of [
+    { prefix: '', language: 'en', otherPrefix: 'es/', switchLabel: 'Español', toolsLabel: 'Languages' },
+    { prefix: 'es/', language: 'es', otherPrefix: '', switchLabel: 'English', toolsLabel: 'Idiomas' },
+  ]) {
+    await page.goto(root + prefix)
+    const other = root + otherPrefix
+    assert.equal(await page.locator('html').getAttribute('lang'), language)
+    assert.equal(await page.locator('.lang').innerText(), switchLabel)
+    assert.equal(await page.locator('#rows > details').count(), 12)
+    await page.locator('#udc summary').press('Enter')
+    assert.equal(await page.locator('#udc #cica:visible').count(), 1)
+    const degreeLinks = page.locator('#udc li:visible a')
+    assert.deepEqual(
+      await degreeLinks.evaluateAll(links => links.map(link => link.href)),
+      ['monte-carlo', 'citic', 'hypertoolkit'].map(slug => root + prefix + slug + '/')
+    )
     assert.equal(
       await page.locator('.lang').getAttribute('href'),
       new URL(other).pathname
     )
     const sections = await page.locator('main section[id]').evaluateAll(nodes => nodes.map(node => node.id))
     assert.deepEqual(sections, ['timeline', 'projects', 'tools', 'about'])
-    assert.equal(await page.locator('#tools dt').last().innerText(), lang ? 'Languages' : 'Idiomas')
+    assert.equal(await page.locator('#tools dt').last().innerText(), toolsLabel)
     assert.equal(await page.locator('nav a[href$="#tools"]').count(), 1)
     const links = page.locator('a[download]')
     assert.equal(await links.count(), 2)
@@ -85,12 +105,12 @@ export async function checkContent(page, root) {
       .evaluateAll((nodes) => nodes.map((n) => n.href))
     assert.equal(projects.length, 3)
     for (const href of projects) {
-      assert(href.startsWith(root + lang))
+      assert(href.startsWith(root + prefix))
       assert.equal((await page.goto(href)).status(), 200)
       assert.equal(await page.locator('article h1').count(), 1)
       assert.equal(
         await page.locator('.lang').getAttribute('href'),
-        new URL(other + href.slice((root + lang).length)).pathname
+        new URL(other + href.slice((root + prefix).length)).pathname
       )
       if (href.endsWith('/citic/'))
         assert.equal(await page.locator('.measure').count(), 7)

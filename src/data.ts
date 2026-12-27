@@ -1,5 +1,5 @@
 import { activities } from './portfolio/activities'
-import { calendar, endYear } from './portfolio/calendar.mjs'
+import { barYears, calendar, endYear } from './portfolio/calendar.mjs'
 import { categories, type Project } from './portfolio/model'
 import particleFlow from './portfolio/projects/particleFlow'
 import hyperToolkit from './portfolio/projects/hyperToolkit'
@@ -14,15 +14,22 @@ function validateContent() {
     throw new Error('Duplicate category code')
 
   for (const activity of activities) {
-    const { id, start, end } = activity
+    const { id, start, end, timelineParent } = activity
+    const { from, until } = barYears(activity)
     if (ids.has(id)) throw new Error('Duplicate activity: ' + id)
     ids.add(id)
     if (
       start < calendar.first ||
       start > endYear(end) ||
+      from >= until ||
       endYear(end) > calendar.last
     ) {
       throw new Error('Invalid timeline dates: ' + id)
+    }
+    if (timelineParent) {
+      const parent = activities.find((item) => item.id === timelineParent)
+      if (!parent || parent.timelineParent)
+        throw new Error('Invalid timeline parent: ' + id)
     }
   }
 

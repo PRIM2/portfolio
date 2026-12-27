@@ -1,19 +1,28 @@
 ---
-import { home, root } from '../paths'
+import { home, languagePrefix, root } from '../paths'
 import Layout from '../components/Layout.astro'
 import Wave from '../components/Wave.astro'
 import { featured } from '../data'
 import { languages, period, type Language } from '../portfolio/model'
 
 export function getStaticPaths() {
-  return languages.flatMap(language => featured.map(({ activity, project }) => ({
-    params: { slug: (language === 'en' ? 'en/' : '') + activity.id },
-    props: { activity, project, language },
-  })))
+  return [
+    ...languages.flatMap(language => featured.map(({ activity, project }) => ({
+      params: { slug: languagePrefix(language) + activity.id },
+      props: { activity, project, language },
+    }))),
+    { params: { slug: 'en' }, props: { redirectTo: '' } },
+    ...featured.map(({ activity }) => ({
+      params: { slug: 'en/' + activity.id },
+      props: { redirectTo: activity.id + '/' },
+    })),
+  ]
 }
 
-type Props = (typeof featured)[number] & { language: Language }
-const { activity, project, language } = Astro.props
+type Props = ((typeof featured)[number] & { language: Language }) | { redirectTo: string }
+const props = Astro.props
+if ('redirectTo' in props) return Astro.redirect(home('en') + props.redirectTo, 301)
+const { activity, project, language } = props
 const english = language === 'en'
 const seconds = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 function formatTime(ms: number) {

@@ -78,7 +78,7 @@ summary:after{content:'+';justify-self:end;font-size:20px;color:var(--accent)}
 [open]>summary:after{content:'−'}
 .track{position:relative;align-self:stretch;min-height:38px;overflow:hidden;background:linear-gradient(to right,var(--rule) 1px,transparent 1px) 0 0/calc(100% / var(--count)) 100%;border-right:1px solid var(--rule)}
 .track:before{content:'';position:absolute;inset-block:0;left:calc((var(--selected) - var(--first))*100% / var(--count));width:calc(100% / var(--count));background:#dce7dc}
-.track span{position:absolute;height:14px;top:calc(50% - 7px);border-radius:3px;background:var(--color);left:calc(max(0,var(--from) - var(--first))*100% / var(--count) + 1px);right:calc((var(--last) - var(--to))*100% / var(--count) + 1px)}
+.track span{position:absolute;height:14px;top:calc(50% - 7px);border-radius:3px;background:var(--color);left:calc(max(0,var(--from) - var(--first))*100% / var(--count) + 1px);right:calc((var(--last) + 1 - var(--until))*100% / var(--count) + 1px)}
 .detail{margin:16px 0 24px var(--label);max-width:60ch}
 .detail h3{font-size:29px;letter-spacing:-.03em}
 .detail p,.links{margin:12px 0}
